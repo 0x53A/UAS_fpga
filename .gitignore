@@ -1,0 +1,39 @@
+# Chipdb symlink directory (created by shell hook)
+.chipdb/
+
+# Build artifacts
+build/
+build_*/
+*.bit
+*.bin
+*.fasm
+*.frames
+# nextpnr/yosys netlist dumps (deliberately not a global *.json)
+top*.json
+*_routed.json
+# GHDL work library
+*.cf
+# generated firmware image in a tracked location (top.py reads it from fpga/)
+softcore_pico/fpga/firmware.hex
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+
+# Simulation
+*.vcd
+*.fst
+
+# Editor
+*.swp
+*~
+.idea/
+.vscode/
+
+# nixos
+.direnv
+
+# LLMs
+.codex

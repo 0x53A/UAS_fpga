@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" viewBox="0 0 880 510" font-family="'DejaVu Sans', Verdana, sans-serif">
+  <style>
+    .c-in  { fill: #2b7bba; }
+    .c-out { fill: #2e8b57; }
+    .c-3v3 { fill: #e8a33d; }
+    .c-gnd { fill: #3f3f3f; }
+    .t  { fill: #ffffff; font-size: 10px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+    .td { fill: #6b5410; font-size: 10px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+    .ball { fill: #bbbbbb; font-size: 8.5px; text-anchor: middle; }
+    .lbl { font-size: 11px; font-weight: bold; }
+    .leader { stroke: #888; stroke-width: 1; }
+    .note { fill: #555; font-size: 10.5px; }
+    .leg { fill: #222; font-size: 11px; }
+  </style>
+
+  <rect x="0" y="0" width="880" height="510" fill="#fdfdfd"/>
+
+  <text x="40" y="24" font-size="15" font-weight="bold" fill="#111">Nexys 4 DDR &#8212; PMOD JA, FRONT VIEW (looking into the receptacle)</text>
+
+  <!-- leaders + labels, top row (JA6 .. JA1, left to right) -->
+  <line class="leader" x1="190" y1="198" x2="190" y2="162"/>
+  <line class="leader" x1="280" y1="198" x2="280" y2="162"/>
+  <line class="leader" x1="370" y1="198" x2="370" y2="162"/>
+  <line class="leader" x1="460" y1="198" x2="460" y2="162"/>
+  <line class="leader" x1="550" y1="198" x2="550" y2="162"/>
+  <line class="leader" x1="640" y1="198" x2="640" y2="162"/>
+  <text class="lbl" fill="#b07c1f" x="194" y="156" transform="rotate(-45 194 156)">JA6 &#183; 3.3 V &#8594; Pi 1/17</text>
+  <text class="lbl" fill="#555555" x="284" y="156" transform="rotate(-45 284 156)">JA5 &#183; GND &#8594; Pi GND</text>
+  <text class="lbl" fill="#2e8b57" x="374" y="156" transform="rotate(-45 374 156)">JA4 &#183; DAC Data &#8594; Pi 40</text>
+  <text class="lbl" fill="#2b7bba" x="464" y="156" transform="rotate(-45 464 156)">JA3 &#183; ADC Data &#8592; Pi 38</text>
+  <text class="lbl" fill="#2b7bba" x="554" y="156" transform="rotate(-45 554 156)">JA2 &#183; LRCK &#8592; Pi 35</text>
+  <text class="lbl" fill="#2b7bba" x="644" y="156" transform="rotate(-45 644 156)">JA1 &#183; BCK &#8592; Pi 12</text>
+
+  <!-- connector body -->
+  <rect x="150" y="180" width="530" height="110" fill="#262626"/>
+  <text x="690" y="215" font-size="9" fill="#999">JA1&#8211;6</text>
+  <text x="690" y="261" font-size="9" fill="#999">JA7&#8211;12</text>
+
+  <!-- FPGA ball names -->
+  <text class="ball" x="370" y="194">G17</text>
+  <text class="ball" x="460" y="194">E18</text>
+  <text class="ball" x="550" y="194">D18</text>
+  <text class="ball" x="640" y="194">C17</text>
+  <text class="ball" x="370" y="283">G18</text>
+  <text class="ball" x="460" y="283">F18</text>
+  <text class="ball" x="550" y="283">E17</text>
+  <text class="ball" x="640" y="283">D17</text>
+
+  <!-- top row sockets: 6 5 4 3 2 1 -->
+  <rect class="c-3v3" x="178" y="200" width="24" height="24"/><text class="td" x="190" y="213">6</text>
+  <rect class="c-gnd" x="268" y="200" width="24" height="24"/><text class="t"  x="280" y="213">5</text>
+  <rect class="c-out" x="358" y="200" width="24" height="24"/><text class="t"  x="370" y="213">4</text>
+  <rect class="c-in"  x="448" y="200" width="24" height="24"/><text class="t"  x="460" y="213">3</text>
+  <rect class="c-in"  x="538" y="200" width="24" height="24"/><text class="t"  x="550" y="213">2</text>
+  <rect class="c-in"  x="628" y="200" width="24" height="24"/><text class="t"  x="640" y="213">1</text>
+
+  <!-- bottom row sockets: 12 11 10 9 8 7 -->
+  <rect class="c-3v3" x="178" y="246" width="24" height="24"/><text class="td" x="190" y="259">12</text>
+  <rect class="c-gnd" x="268" y="246" width="24" height="24"/><text class="t"  x="280" y="259">11</text>
+  <rect class="c-out" x="358" y="246" width="24" height="24"/><text class="t"  x="370" y="259">10</text>
+  <rect class="c-out" x="448" y="246" width="24" height="24"/><text class="t"  x="460" y="259">9</text>
+  <rect class="c-out" x="538" y="246" width="24" height="24"/><text class="t"  x="550" y="259">8</text>
+  <rect class="c-out" x="628" y="246" width="24" height="24"/><text class="t"  x="640" y="259">7</text>
+
+  <!-- pin-1 marker -->
+  <rect x="622" y="194" width="36" height="36" fill="none" stroke="#d0342c" stroke-width="2.5"/>
+
+  <!-- PCB edge -->
+  <rect x="100" y="290" width="630" height="12" fill="#2e6b3f"/>
+  <text class="note" x="40" y="300">PCB edge &#8594;</text>
+
+  <!-- leaders + labels, bottom row -->
+  <line class="leader" x1="190" y1="272" x2="190" y2="308"/>
+  <line class="leader" x1="280" y1="272" x2="280" y2="308"/>
+  <line class="leader" x1="370" y1="272" x2="370" y2="308"/>
+  <line class="leader" x1="460" y1="272" x2="460" y2="308"/>
+  <line class="leader" x1="550" y1="272" x2="550" y2="308"/>
+  <line class="leader" x1="640" y1="272" x2="640" y2="308"/>
+  <text class="lbl" fill="#b07c1f" x="194" y="320" transform="rotate(45 194 320)">JA12 &#183; 3.3 V (alt.)</text>
+  <text class="lbl" fill="#555555" x="284" y="320" transform="rotate(45 284 320)">JA11 &#183; GND &#8594; Pi GND</text>
+  <text class="lbl" fill="#2e8b57" x="374" y="320" transform="rotate(45 374 320)">JA10 &#183; OSR2 &#8594; Pi 36</text>
+  <text class="lbl" fill="#2e8b57" x="464" y="320" transform="rotate(45 464 320)">JA9 &#183; OSR1 &#8594; Pi 37</text>
+  <text class="lbl" fill="#2e8b57" x="554" y="320" transform="rotate(45 554 320)">JA8 &#183; OSR0 &#8594; Pi 33</text>
+  <text class="lbl" fill="#2e8b57" x="644" y="320" transform="rotate(45 644 320)">JA7 &#183; ADC Reset &#8594; Pi 32</text>
+
+  <!-- notes -->
+  <text class="note" x="40" y="442">Board component side up, receptacle at the board edge facing you (&#8220;JA&#8221; silkscreen on the board behind the connector).</text>
+  <text class="note" x="40" y="458">Pin 1 (JA1) is at the TOP RIGHT; the VCC/GND pair sits at the LEFT end of each row. Arrows show signal direction as seen from the FPGA.</text>
+  <text class="note" x="40" y="474">&#8220;Pi n&#8221; = PiSound header pin n (see bottom-view diagram above). 5 V for the PiSound is NOT available on the Pmod &#8212; use an external supply.</text>
+
+  <!-- legend -->
+  <rect x="40"  y="485" width="13" height="13" class="c-in"/> <text class="leg" x="60"  y="496">FPGA input</text>
+  <rect x="190" y="485" width="13" height="13" class="c-out"/><text class="leg" x="210" y="496">FPGA output</text>
+  <rect x="350" y="485" width="13" height="13" class="c-3v3"/><text class="leg" x="370" y="496">3.3 V VCC &#8212; powers the PiSound</text>
+  <rect x="620" y="485" width="13" height="13" class="c-gnd"/><text class="leg" x="640" y="496">GND</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" font-family="'DejaVu Sans', Verdana, sans-serif">
+  <style>
+    .c-in  { fill: #2b7bba; }
+    .c-out { fill: #2e8b57; }
+    .c-5v  { fill: #d0342c; }
+    .c-3v3 { fill: #e8a33d; }
+    .c-gnd { fill: #3f3f3f; }
+    .c-u   { fill: #d9d9d9; }
+    .t  { fill: #ffffff; font-size: 9px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+    .td { fill: #6b5410; font-size: 9px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+    .tu { fill: #777777; font-size: 9px; text-anchor: middle; dominant-baseline: central; }
+    .lbl { font-size: 11px; font-weight: bold; }
+    .leader { stroke: #888; stroke-width: 1; }
+    .note { fill: #555; font-size: 10.5px; }
+    .leg { fill: #222; font-size: 11px; }
+  </style>
+
+  <rect x="0" y="0" width="880" height="430" fill="#fdfdfd"/>
+
+  <text x="40" y="24" font-size="15" font-weight="bold" fill="#111">PiSound header — BOTTOM VIEW (mirrored!)</text>
+
+  <!-- board outline (bottom / solder side) -->
+  <rect x="40" y="118" width="790" height="212" fill="#f4f4f2" stroke="#333" stroke-width="1.5"/>
+  <text x="435" y="131" font-size="10" fill="#666" text-anchor="middle">&#9650; board edge — even-numbered row is nearer this edge</text>
+
+  <!-- header body -->
+  <rect x="70" y="135" width="696" height="76" fill="#262626"/>
+  <text x="772" y="160" font-size="9" fill="#999">even row</text>
+  <text x="772" y="194" font-size="9" fill="#999">odd row</text>
+
+  <!-- leader lines + labels, even (top) row -->
+  <line class="leader" x1="95"  y1="147" x2="95"  y2="126"/>
+  <line class="leader" x1="129" y1="147" x2="129" y2="126"/>
+  <line class="leader" x1="163" y1="147" x2="163" y2="126"/>
+  <line class="leader" x1="231" y1="147" x2="231" y2="126"/>
+  <line class="leader" x1="571" y1="147" x2="571" y2="126"/>
+  <line class="leader" x1="707" y1="147" x2="707" y2="126"/>
+  <line class="leader" x1="741" y1="147" x2="741" y2="126"/>
+  <text class="lbl" fill="#2e8b57" x="99"  y="122" transform="rotate(-45 99 122)">40 DAC Data &#8594; JA4</text>
+  <text class="lbl" fill="#2b7bba" x="133" y="122" transform="rotate(-45 133 122)">38 ADC Data &#8594; JA3</text>
+  <text class="lbl" fill="#2e8b57" x="167" y="122" transform="rotate(-45 167 122)">36 OSR2 &#8594; JA10</text>
+  <text class="lbl" fill="#2e8b57" x="235" y="122" transform="rotate(-45 235 122)">32 ADC Reset &#8594; JA7</text>
+  <text class="lbl" fill="#2b7bba" x="575" y="122" transform="rotate(-45 575 122)">12 BCK &#8594; JA1</text>
+  <text class="lbl" fill="#d0342c" x="711" y="122" transform="rotate(-45 711 122)">4 &#183; 5 V</text>
+  <text class="lbl" fill="#d0342c" x="745" y="122" transform="rotate(-45 745 122)">2 &#183; 5 V</text>
+
+  <!-- leader lines + labels, odd (bottom) row -->
+  <line class="leader" x1="129" y1="201" x2="129" y2="221"/>
+  <line class="leader" x1="163" y1="201" x2="163" y2="221"/>
+  <line class="leader" x1="197" y1="201" x2="197" y2="221"/>
+  <line class="leader" x1="469" y1="201" x2="469" y2="221"/>
+  <line class="leader" x1="741" y1="207" x2="741" y2="221"/>
+  <text class="lbl" fill="#2e8b57" x="133" y="232" transform="rotate(45 133 232)">37 OSR1 &#8594; JA9</text>
+  <text class="lbl" fill="#2b7bba" x="167" y="232" transform="rotate(45 167 232)">35 LRCK &#8594; JA2</text>
+  <text class="lbl" fill="#2e8b57" x="201" y="232" transform="rotate(45 201 232)">33 OSR0 &#8594; JA8</text>
+  <text class="lbl" fill="#b07c1f" x="473" y="232" transform="rotate(45 473 232)">17 &#183; 3.3 V</text>
+  <text class="lbl" fill="#d0342c" x="745" y="232" transform="rotate(45 745 232)">1 &#183; 3.3 V &#8212; PIN 1</text>
+
+  <!-- pin-1 marker -->
+  <rect x="725" y="175" width="32" height="32" fill="none" stroke="#d0342c" stroke-width="2.5"/>
+
+  <!-- even (top) row: pins 40 .. 2, left to right -->
+  <circle class="c-out" cx="95"  cy="157" r="10"/><text class="t"  x="95"  y="157">40</text>
+  <circle class="c-in"  cx="129" cy="157" r="10"/><text class="t"  x="129" y="157">38</text>
+  <circle class="c-out" cx="163" cy="157" r="10"/><text class="t"  x="163" y="157">36</text>
+  <circle class="c-gnd" cx="197" cy="157" r="10"/><text class="t"  x="197" y="157">34</text>
+  <circle class="c-out" cx="231" cy="157" r="10"/><text class="t"  x="231" y="157">32</text>
+  <circle class="c-gnd" cx="265" cy="157" r="10"/><text class="t"  x="265" y="157">30</text>
+  <circle class="c-u"   cx="299" cy="157" r="10"/><text class="tu" x="299" y="157">28</text>
+  <circle class="c-u"   cx="333" cy="157" r="10"/><text class="tu" x="333" y="157">26</text>
+  <circle class="c-u"   cx="367" cy="157" r="10"/><text class="tu" x="367" y="157">24</text>
+  <circle class="c-u"   cx="401" cy="157" r="10"/><text class="tu" x="401" y="157">22</text>
+  <circle class="c-gnd" cx="435" cy="157" r="10"/><text class="t"  x="435" y="157">20</text>
+  <circle class="c-u"   cx="469" cy="157" r="10"/><text class="tu" x="469" y="157">18</text>
+  <circle class="c-u"   cx="503" cy="157" r="10"/><text class="tu" x="503" y="157">16</text>
+  <circle class="c-gnd" cx="537" cy="157" r="10"/><text class="t"  x="537" y="157">14</text>
+  <circle class="c-in"  cx="571" cy="157" r="10"/><text class="t"  x="571" y="157">12</text>
+  <circle class="c-u"   cx="605" cy="157" r="10"/><text class="tu" x="605" y="157">10</text>
+  <circle class="c-u"   cx="639" cy="157" r="10"/><text class="tu" x="639" y="157">8</text>
+  <circle class="c-gnd" cx="673" cy="157" r="10"/><text class="t"  x="673" y="157">6</text>
+  <circle class="c-5v"  cx="707" cy="157" r="10"/><text class="t"  x="707" y="157">4</text>
+  <circle class="c-5v"  cx="741" cy="157" r="10"/><text class="t"  x="741" y="157">2</text>
+
+  <!-- odd (bottom) row: pins 39 .. 1, left to right -->
+  <circle class="c-gnd" cx="95"  cy="191" r="10"/><text class="t"  x="95"  y="191">39</text>
+  <circle class="c-out" cx="129" cy="191" r="10"/><text class="t"  x="129" y="191">37</text>
+  <circle class="c-in"  cx="163" cy="191" r="10"/><text class="t"  x="163" y="191">35</text>
+  <circle class="c-out" cx="197" cy="191" r="10"/><text class="t"  x="197" y="191">33</text>
+  <circle class="c-u"   cx="231" cy="191" r="10"/><text class="tu" x="231" y="191">31</text>
+  <circle class="c-u"   cx="265" cy="191" r="10"/><text class="tu" x="265" y="191">29</text>
+  <circle class="c-u"   cx="299" cy="191" r="10"/><text class="tu" x="299" y="191">27</text>
+  <circle class="c-gnd" cx="333" cy="191" r="10"/><text class="t"  x="333" y="191">25</text>
+  <circle class="c-u"   cx="367" cy="191" r="10"/><text class="tu" x="367" y="191">23</text>
+  <circle class="c-u"   cx="401" cy="191" r="10"/><text class="tu" x="401" y="191">21</text>
+  <circle class="c-u"   cx="435" cy="191" r="10"/><text class="tu" x="435" y="191">19</text>
+  <circle class="c-3v3" cx="469" cy="191" r="10"/><text class="td" x="469" y="191">17</text>
+  <circle class="c-u"   cx="503" cy="191" r="10"/><text class="tu" x="503" y="191">15</text>
+  <circle class="c-u"   cx="537" cy="191" r="10"/><text class="tu" x="537" y="191">13</text>
+  <circle class="c-u"   cx="571" cy="191" r="10"/><text class="tu" x="571" y="191">11</text>
+  <circle class="c-gnd" cx="605" cy="191" r="10"/><text class="t"  x="605" y="191">9</text>
+  <circle class="c-u"   cx="639" cy="191" r="10"/><text class="tu" x="639" y="191">7</text>
+  <circle class="c-u"   cx="673" cy="191" r="10"/><text class="tu" x="673" y="191">5</text>
+  <circle class="c-u"   cx="707" cy="191" r="10"/><text class="tu" x="707" y="191">3</text>
+  <circle class="c-3v3" cx="741" cy="191" r="10"/><text class="td" x="741" y="191">1</text>
+
+  <!-- orientation notes inside board -->
+  <text class="note" x="52" y="306">Bottom (solder) side up, looking into the female header sockets: the pinout is the mirror image of the usual Raspberry Pi top-view diagram.</text>
+  <text class="note" x="52" y="320">Sanity check: the inner (odd) row runs 39 &#8230; 1 left to right &#8212; GND at the far left, 3.3 V (pin 1) at the far right.</text>
+
+  <!-- legend -->
+  <rect x="52"  y="341" width="13" height="13" class="c-in"/> <text class="leg" x="72"  y="352">FPGA input &#8212; I2S from PiSound (BCK, LRCK, ADC Data)</text>
+  <rect x="52"  y="365" width="13" height="13" class="c-out"/><text class="leg" x="72"  y="376">FPGA output (DAC Data, ADC Reset, OSR0&#8211;2)</text>
+  <rect x="52"  y="389" width="13" height="13" class="c-gnd"/><text class="leg" x="72"  y="400">GND &#8212; connect at least one, ideally several</text>
+  <rect x="440" y="341" width="13" height="13" class="c-5v"/> <text class="leg" x="460" y="352">5 V &#8212; pin 2 or 4 (external supply, not from PMOD)</text>
+  <rect x="440" y="365" width="13" height="13" class="c-3v3"/><text class="leg" x="460" y="376">3.3 V &#8212; pin 1 or 17 (from PMOD VCC)</text>
+  <rect x="440" y="389" width="13" height="13" class="c-u" stroke="#aaa"/><text class="leg" x="460" y="400">not required for audio</text>
+</svg>
