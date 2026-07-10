@@ -13,11 +13,17 @@ fi
 
 mkdir -p fpga/build
 
+echo ">> register bindings (gen_patch.py -> firmware/src/regs.rs)"
+(cd fpga && python3 gen_patch.py)
+
 echo ">> firmware (cargo -> firmware.hex)"
 ./firmware/build.sh
 
 echo ">> GHDL netlist fpga/modules/onepole.vhd -> fpga/build/onepole.v"
 ghdl synth --std=08 --out=verilog fpga/modules/onepole.vhd -e onepole > fpga/build/onepole.v
+
+echo ">> GHDL netlist fpga/modules/volume_detection.vhd -> fpga/build/volume_detection.v"
+ghdl synth --std=08 --out=verilog fpga/modules/volume_detection.vhd -e volume_detection > fpga/build/volume_detection.v
 
 echo ">> Amaranth fpga/top.py -> fpga/build/top.bit"
 (cd fpga && python3 top.py)

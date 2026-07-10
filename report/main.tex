@@ -1,0 +1,103 @@
+\documentclass[]{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage[fleqn,reqno]{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+
+\usepackage[
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm
+]{geometry}
+
+\usepackage{graphicx}
+\usepackage[inkscapepath=build/svg-inkscape/]{svg}
+\svgpath{{../pisound/}}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\usepackage{soul}
+\sethlcolor{yellow}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{wrapfig}
+\usepackage{pdflscape}
+\usepackage{pdfpages}
+\usepackage{siunitx}
+\usepackage{setspace}
+\usepackage{titling}
+\usepackage{comment}
+\usepackage{csquotes}
+
+\usepackage{listings}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeframe}{RGB}{218,218,218}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{92,112,92}
+\definecolor{codestring}{RGB}{154,72,22}
+\definecolor{codenumber}{RGB}{120,120,120}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekeyword}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numbers=left,
+  numberstyle=\tiny\color{codenumber},
+  stepnumber=1,
+  numbersep=8pt,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{codeframe},
+  backgroundcolor=\color{codebg},
+  tabsize=4,
+  showstringspaces=false,
+  captionpos=b,
+  xleftmargin=1.5em,
+  framexleftmargin=1.2em
+}
+
+\usepackage[backend=biber, style=numeric, date=iso, urldate=iso, seconds=true]{biblatex}
+\addbibresource{bibliography.bib}
+
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black,
+  pdftitle={FPGA Projektarbeit}
+}
+
+\begin{document}
+
+\input{Deckblatt}
+\newpage
+
+\selectlanguage{ngerman}
+\tableofcontents
+\newpage
+\clearpage
+\pagestyle{plain}
+
+\input{report}
+
+\printbibliography
+
+\end{document}

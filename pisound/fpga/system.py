@@ -6,8 +6,7 @@ module. Every hop through the matrix therefore costs exactly one sample,
 which makes feedback patches well-defined by construction.
 
 The config bus (addr/data/we) follows the map in common.py and is
-designed to hang off a softcore MMIO port later; for now a PresetWriter
-plays a fixed write sequence after reset.
+designed to hang off a softcore MMIO port.
 """
 
 from amaranth import *
@@ -69,6 +68,7 @@ class ModularSystem(Elaboratable):
         self.cfg_addr = Signal(16)
         self.cfg_data = Signal(32)
         self.cfg_we = Signal()
+        self.cfg_rdata = Signal(32)
 
         self.matrix = PatchMatrix(len(modules))
 
@@ -115,39 +115,12 @@ class ModularSystem(Elaboratable):
                               & (self.cfg_addr[8:14] == idx)),
             ]
 
-        return m
-
-
-class PresetWriter(Elaboratable):
-    """Plays a fixed (addr, data) write sequence after reset.
-
-    Stand-in for the softcore: drives the same cfg bus the PicoRV32
-    will drive via MMIO later.
-    """
-
-    def __init__(self, entries):
-        assert len(entries) >= 1
-        self.entries = entries
-        self.cfg_addr = Signal(16)
-        self.cfg_data = Signal(32)
-        self.cfg_we = Signal()
-        self.done = Signal()
-
-    def elaborate(self, platform):
-        m = Module()
-
-        addr_rom = Array(C(a, 16) for a, _ in self.entries)
-        data_rom = Array(C(d, 32) for _, d in self.entries)
-        idx = Signal(range(len(self.entries) + 1))
-
-        with m.If(idx < len(self.entries)):
-            m.d.comb += [
-                self.cfg_addr.eq(addr_rom[idx]),
-                self.cfg_data.eq(data_rom[idx]),
-                self.cfg_we.eq(1),
-            ]
-            m.d.sync += idx.eq(idx + 1)
-        with m.Else():
-            m.d.comb += self.done.eq(1)
+        # Readback mux: module registers only; matrix coefficient
+        # addresses (bit 15) read as 0 — the firmware keeps a shadow.
+        with m.If(~self.cfg_addr[15]):
+            with m.Switch(self.cfg_addr[8:14]):
+                for idx, mod in enumerate(self.modules):
+                    with m.Case(idx):
+                        m.d.comb += self.cfg_rdata.eq(mod.cfg_rdata)
 
         return m

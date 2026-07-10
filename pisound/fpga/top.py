@@ -17,13 +17,16 @@ silence when no I2S frames arrive (nothing plugged into PMOD JA), so the
 onboard PWM path still works standalone. See _Tasks/README.md and PINOUT.md.
 
 Build with ./build.sh (firmware + GHDL + Amaranth). MODULES below is
-the single source of truth for matrix port order; gen_patch.py derives the
-firmware PATCH table and the register map from it. After changing it,
-regenerate the PATCH table in firmware/src/main.rs (python3 gen_patch.py).
+the single source of truth for matrix port order; gen_patch.py generates
+firmware/src/regs.rs (register bindings + console metadata) from it. Firmware
+patch presets live in firmware/src/patch.rs. After changing the module list or
+register declarations, regenerate (python3 gen_patch.py — build.sh does it
+too).
 """
 
 import sys
 from pathlib import Path
+
 
 HERE = Path(__file__).resolve().parent
 # Shared toolchain helpers (xray_platform, elf_to_hex) live at workspace root.
@@ -36,6 +39,11 @@ from modules.i2s_ports import I2SSink, I2SSource
 from modules.onepole import OnePoleVHDL
 from modules.osc import SineOsc
 from modules.pwm_out import PwmOut
+from modules.volume_detection import VolumeDetection
+from modules.passthr import Passthrough
+from modules.amplify import Amplifier
+from modules.crunch import Cruncher
+from modules.discretize import Discretizer
 from resources import pisound_pmod_ja
 from soc import CPU_FREQ_MHZ, PicoSoC
 from modules.svf import SVF
@@ -44,20 +52,26 @@ from system import ModularSystem, SampleTick
 SAMPLE_RATE = 48000
 
 # Matrix port order: index in this table == module index on the cfg bus.
-# The names appear in gen_patch.py's register-map dump.
+# (name, class, short doc); the doc shows up in the firmware console's
+# module listing, so keep it terse.
 MODULES = [
-    ("INSTR", I2SSource),    # PiSound instrument ADC channel (input)
-    ("SVF_M", SVF),          # state-variable lowpass
-    ("ONEP", OnePoleVHDL),   # one-pole lowpass (VHDL)
-    ("OUT_L", I2SSink),      # PiSound DAC left (output)
-    ("OUT_R", I2SSink),      # PiSound DAC right (output)
-    ("PWM", PwmOut),         # onboard PWM audio jack (output)
-    ("OSC", SineOsc),        # wavetable sine, FM via input
+    ("INSTR", I2SSource, "PiSound instrument ADC (input)"),
+    ("SVF_M", SVF, "state-variable lowpass"),
+    ("ONEP", OnePoleVHDL, "one-pole lowpass (VHDL)"),
+    ("OUT_L", I2SSink, "PiSound DAC left (output)"),
+    ("OUT_R", I2SSink, "PiSound DAC right (output)"),
+    ("PWM", PwmOut, "onboard PWM audio jack (output)"),
+    ("OSC", SineOsc, "wavetable sine, FM via input"),
+    ("VD", VolumeDetection, "volume detection (output)"),
+    ("PASS", Passthrough, "passes through the signal unchanged"),
+    ("DIG", Discretizer, "distorts the signal by zeroing least significant bits"),
+    ("CRN", Cruncher, "emulates guitar amplifier distortion by clipping the input signal"),
+    ("AMP", Amplifier, "increases the volume of the signal"),
 ]
 N_PORTS = len(MODULES)
-INSTR, SVF_M, ONEP, OUT_L, OUT_R, PWM, OSC = range(N_PORTS)
-assert [n for n, _ in MODULES] == \
-    ["INSTR", "SVF_M", "ONEP", "OUT_L", "OUT_R", "PWM", "OSC"]
+INSTR, SVF_M, ONEP, OUT_L, OUT_R, PWM, OSC, VD, PASS, DIG, CRN, AMP = range(N_PORTS)
+assert [n for n, _, _ in MODULES] == \
+    ["INSTR", "SVF_M", "ONEP", "OUT_L", "OUT_R", "PWM", "OSC", "VD", "PASS", "DIG", "CRN", "AMP"]
 
 # Codec-idle timeout: ~2^21 / 100 MHz ≈ 21 ms without an I2S frame -> the
 # PiSound is treated as absent and the input is silenced.
@@ -72,7 +86,7 @@ class Synth(Elaboratable):
         m.submodules.soc = soc = PicoSoC(HERE / "build" / "firmware.hex")
 
         # --- audio engine ----------------------------------------------
-        modules = [cls() for _, cls in MODULES]
+        modules = [cls() for _, cls, _ in MODULES]
         instr = modules[INSTR]
         out_l = modules[OUT_L]
         out_r = modules[OUT_R]
@@ -81,11 +95,12 @@ class Synth(Elaboratable):
         m.submodules.tick = tick = SampleTick(SAMPLE_RATE)
         m.d.comb += system.tick.eq(tick.tick)
 
-        # cfg bus: CPU -> matrix/modules
+        # cfg bus: CPU <-> matrix/modules
         m.d.comb += [
             system.cfg_addr.eq(soc.cfg_addr),
             system.cfg_data.eq(soc.cfg_data),
             system.cfg_we.eq(soc.cfg_we),
+            soc.cfg_rdata.eq(system.cfg_rdata),
         ]
 
         # --- PiSound I2S on PMOD JA ------------------------------------
@@ -141,7 +156,7 @@ class Synth(Elaboratable):
 if __name__ == "__main__":
     from xray_platform import Nexys4DDRBramPlatform
 
-    for f in ["onepole.v", "firmware.hex"]:
+    for f in ["onepole.v", "volume_detection.v", "firmware.hex"]:
         if not (HERE / "build" / f).exists():
             sys.exit(f"build/{f} missing — run ./build.sh")
 
@@ -154,4 +169,6 @@ if __name__ == "__main__":
     platform = SocPlatform(toolchain="Xray")
     platform.add_resources([pisound_pmod_ja])
     platform.add_file("onepole.v", (HERE / "build" / "onepole.v").read_text())
+    platform.add_file("volume_detection.v",
+                      (HERE / "build" / "volume_detection.v").read_text())
     platform.build(Synth(), do_program=False)

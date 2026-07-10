@@ -38,7 +38,8 @@ Key env vars set by the shell:
   its default 12 MHz and never checks real timing. `Nexys4DDRBramPlatform`
   adds `--freq 100`.
 - BRAM (incl. INIT data), DSP48E1, and GHDL-netlisted VHDL submodules are all
-  hardware-validated (2026-07-08, demo patch audible on the board).
+  hardware-validated (2026-07-08 demo patch; 2026-07-09 the full `pisound/`
+  system incl. PiSound I2S audio I/O, guitar passthrough audible).
 
 ## Building a design
 ```sh

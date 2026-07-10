@@ -69,13 +69,14 @@ PMOD **JB** (stereo in + stereo out).
 - [x] **Merged build** — `./build.sh` (formerly `build_synth.sh`; cargo → GHDL → Amaranth). Builds
       clean; timing PASS (audio clk 135.9 MHz @100, cpu 56.3 MHz @20);
       util 15×RAMB18 / 5×RAMB36 / 5×DSP48E1. → `build/top.bit`.
-- [x] **Firmware patch** — `gen_patch.py` generates the table from the module
-      indices; `firmware/src/main.rs` updated (instrument → stereo + PWM dry).
+- [x] **Firmware patch** — default and switch-driven patches now live in
+      `firmware/src/patch.rs`; `main.rs` selects the boot patch from the
+      switches (all low = dry default, any high = calculated patch).
 - [x] **Declarative registers** (2026-07-09) — modules declare config regs in
       a `REGS` tuple (`common.py: Reg`) decoded by `cfg_registers()`;
       `top.MODULES` is the port-order source of truth; `gen_patch.py` prints
-      the PATCH table + full register map. Firmware keeps hand-written
-      addresses (deliberate: small map, submission simplicity).
+      the full register map and generates typed firmware bindings +
+      console metadata.
 - [x] **Cleanup** (2026-07-09) — one entry point: `synth.py`→`top.py`,
       `build_synth.sh`→`build.sh`; removed the bring-up tops (PWM-demo
       `top.py`, `top_soc.py`, `passthrough.py`) and `build_soc.sh`. PMOD JA
@@ -88,12 +89,36 @@ PMOD **JB** (stereo in + stereo out).
       flat, `modules/` (Amaranth + VHDL side by side), `tests/` (with sys.path
       shims, directly runnable), `experiments/`. Build artifacts land in
       `fpga/build/`.
-- [ ] **Hardware bring-up** (user has the board): `./flash.sh`, then plug
-      guitar into JA-wired PiSound, expect it on stereo out + onboard PWM.
-      Unplugged: onboard PWM path still runs, input silent.
-      2026-07-09: an older PWM-only demo top got flashed by accident (no
-      I2S in that design → silent guitar); rebuild + reflash of `top.py`
-      is the fix.
+- [x] **Hardware bring-up** — confirmed working 2026-07-09: guitar through
+      the JA-wired PiSound audible on the outputs with the default dry
+      patch. (Earlier the same day an older PWM-only demo top had been
+      flashed by accident — no I2S in that design → silent guitar; fixed
+      by rebuilding + reflashing `fpga/top.py`.)
+
+- [x] **UART console** (2026-07-09) — firmware 0.2: line-based console on the
+      FTDI UART (115200) for runtime patching: `c DST SRC GAIN` / `m MOD REG
+      VAL` / `z` / `d` / `?`. Verified on hardware over /dev/ttyUSB1
+      (help, coeff + osc writes ok, bad input rejected, default restored).
+- [x] **Introspection + generated register bindings** (2026-07-09) — firmware
+      0.3: split out `init.asm` / `uart.rs` / `console.rs` (line editing,
+      parsing, printing — main.rs is just boot + loop); new console commands
+      `l` (module
+      list w/ cfg registers), `r` (module register readback), and `p` (active connections, from a RAM shadow of
+      the matrix — the cfg bus is write-only). `gen_patch.py` now generates
+      `firmware/src/regs.rs` (typed `RoReg`/`WoReg`/`RwReg`/`CfgReg` bindings,
+      peripheral namespaces, console metadata) from
+      `soc.py MMIO_PERIPHERALS` + `top.py MODULES`, replacing the hand-written
+      addresses + paste workflow; `build.sh` regenerates it. NOT yet verified
+      on hardware (builds clean; `l`/`p` output untested on the board).
+- [ ] **Cfg-bus readback** (2026-07-10) — firmware 0.4: `Reg` gained an
+      `access` field (`rw` default / `ro` module-driven, e.g. VD `vol` /
+      `wo`); `cfg_registers` builds the readback mux, `ModularSystem` muxes
+      per module, `CfgBridge` carries reads over the same toggle handshake
+      (CPU stalls; rdata captured on the sync-side pulse, stable before
+      `busy` falls). Matrix coefficients still read 0 (firmware shadow).
+      Console gained `r MOD REG`; `l` shows access. Codegen emits
+      `CfgRoReg`/`CfgWoReg`/`CfgRwReg`. Sims: test_cfg_bridge (read path),
+      new test_cfg_readback. TODO: hardware test once VD drives `vol`.
 
 ## Deferred (todo, after the JA path is solid)
 - [ ] **JB: official I2S extension board** — stereo in + stereo out on PMOD JB.

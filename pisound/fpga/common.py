@@ -11,6 +11,7 @@ Every module implements the same port convention (see AudioModuleBase):
     cfg_addr : 8           module-local config register address
     cfg_data : 32          config write data
     cfg_we   : 1           config write strobe
+    cfg_rdata: 32          combinational readback of cfg_addr (0 if unmapped)
 
 Modules declare their config registers in a REGS tuple of `Reg` entries and
 instantiate them with `self.cfg_registers(m)`; the declaration is the single
@@ -40,12 +41,19 @@ ACC_WIDTH = 48
 
 @dataclass(frozen=True)
 class Reg:
-    """Declaration of one module-local config register."""
+    """Declaration of one module-local config register.
+
+    access: "rw" — CPU-written config storage, readable back (default);
+            "ro" — driven by the module (via the namespace returned from
+                   `cfg_registers`), CPU-readable, cfg writes ignored;
+            "wo" — CPU-written config storage, reads back as 0.
+    """
     addr: int
     name: str
     shape: object      # amaranth Shape / ShapeLike
     doc: str = ""
     init: int = 0
+    access: str = "rw"
 
 
 class AudioModuleBase(Elaboratable):
@@ -60,18 +68,28 @@ class AudioModuleBase(Elaboratable):
         self.cfg_addr = Signal(8)
         self.cfg_data = Signal(32)
         self.cfg_we = Signal()
+        self.cfg_rdata = Signal(32)   # combinational readback of cfg_addr
 
     def cfg_registers(self, m):
-        """Instantiate one storage signal per REGS entry, with write decode.
-
-        Returns a namespace of the signals, keyed by register name.
+        """Instantiate one signal per REGS entry, with write decode for
+        "rw"/"wo" registers and a readback mux for "rw"/"ro" ones. An
+        "ro" register's signal is driven by the module itself, through
+        the returned namespace (keyed by register name).
         """
         regs = {}
         for r in self.REGS:
+            assert r.access in ("rw", "ro", "wo"), r
             sig = Signal(r.shape, name=f"cfg_{r.name}", init=r.init)
-            with m.If(self.cfg_we & (self.cfg_addr == r.addr)):
-                m.d.sync += sig.eq(self.cfg_data)
+            if r.access != "ro":
+                with m.If(self.cfg_we & (self.cfg_addr == r.addr)):
+                    m.d.sync += sig.eq(self.cfg_data)
             regs[r.name] = sig
+        readable = [r for r in self.REGS if r.access != "wo"]
+        if readable:
+            with m.Switch(self.cfg_addr):
+                for r in readable:
+                    with m.Case(r.addr):
+                        m.d.comb += self.cfg_rdata.eq(regs[r.name])
         return SimpleNamespace(**regs)
 
     @classmethod

@@ -13,13 +13,10 @@ from amaranth import *
 from common import SAMPLE_WIDTH, AudioModuleBase, Reg
 
 
-class _OnePoleCfg(AudioModuleBase):
+class OnePoleVHDL(AudioModuleBase):
     REGS = (
         Reg(0, "k", unsigned(4), "shift amount; cutoff ~ fs / (2*pi*2^k)"),
     )
-
-
-class OnePoleVHDL(_OnePoleCfg):
     def elaborate(self, platform):
         m = Module()
         k = self.cfg_registers(m).k
@@ -38,8 +35,11 @@ class OnePoleVHDL(_OnePoleCfg):
         return m
 
 
-class OnePole(_OnePoleCfg):
+class OnePole(AudioModuleBase):
     """Behavioral twin of onepole.vhd, same arithmetic to the bit."""
+    REGS = (
+        Reg(0, "k", unsigned(4), "shift amount; cutoff ~ fs / (2*pi*2^k)"),
+    )
 
     def elaborate(self, platform):
         m = Module()
